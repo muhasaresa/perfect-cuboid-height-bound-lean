@@ -14,7 +14,9 @@ The manuscript applies the first bounded-degree inequality of V on a resolution.
 
 Normalize the seven lengths by r and call the resulting coordinates $t_i$. Let $x=a/r$ and $y=2d/r$. The 50 entries in the application to V are the 49 ratios $t_i/t_j$ together with y. They include x. The quadrics give
 
-$$t_i^2=\alpha_i x^2+\beta_i(y/2)^2+\delta_i.$$
+$$
+t_i^2=\alpha_i x^2+\beta_i(y/2)^2+\delta_i.
+$$
 
 | $i$ | $\alpha_i$ | $\beta_i$ | $\delta_i$ |
 |---|---:|---:|---:|
@@ -44,10 +46,14 @@ Here is a way to verify the count in [four_choices](CuboidHeight/Weights.lean) b
 
 At a place write $l_i=\log|t_i|$. Take the two smallest weights at distinct indices i,j. Of the four possible k for which the row determinant is $\pm1$, choose one with least weight. A maximum m can be chosen off i, leaving five indices after removing i and m. Each of those has weight at least $l_j$ and at least three have weight at least $l_k$. This proves [the selection inequality](CuboidHeight/Weights.lean), including ties.
 
-$$\max l+(l_k-l_i)+2(l_i+l_j+l_k)\le\sum_i l_i.$$
+$$
+\max l+(l_k-l_i)+2(l_i+l_j+l_k)\le\sum_i l_i.
+$$
 
 Both absolute logarithms of the ratios are at most $l_k-l_i$. Applying the log-Jacobian estimate at this value and substituting the determinant gives [the local inequality](CuboidHeight/Local.lean)
 
-$$\max l+\log|x(y/2)/2|\le\gamma+\sum_i l_i.$$
+$$
+\max l+\log|x(y/2)/2|\le\gamma+\sum_i l_i.
+$$
 
 [Averaging](Inputs/Average.lean) cancels the seven scalar terms and the common prefactor by the product formula. Thus $h\le(h+\log 2+L)/64$, which implies the claimed $32L^2$ bound for $L\ge1$. In the other case [proper_cut](CuboidHeight/Proper.lean) proves that H cuts out a proper subset of the strict locus. [The affine argument](AFFINE_ROUTE.md) treats every point on such a cut.

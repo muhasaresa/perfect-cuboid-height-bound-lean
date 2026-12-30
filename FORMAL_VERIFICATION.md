@@ -26,39 +26,39 @@ p^2=b^2+d^2,\quad q^2=a^2+d^2,\quad r^2=a^2+b^2,\quad
 c^2=a^2+b^2+d^2 .
 $$
 
-The edges are $a,b,d$, with opposite faces $p,q,r$ respectively. Define
+The edges are $a,b,d$, with opposite face diagonals $p,q,r$ respectively. Define
 
 $$
 \begin{aligned}
 T_0(n)&=n,\quad T_{j+1}(n)=2^{T_j(n)},\\
 L&=T_5(10^{21}),\qquad U=T_6(10^{21}+1),\\
-\mathcal B_s(H)&=(15s)^{2\cdot10^9}(1+H)+(15s)^{4\cdot10^{16}},\\
+\mathcal{B}_s(H)&=(15s)^{2\cdot10^9}(1+H)+(15s)^{4\cdot10^{16}},\\
 D&=16L,\quad R=\binom{L+10}6,\quad
 L_1=R(R+2L+D^2+20),\\
 W&=L_1+(L_1+3)R(R+2)+4,\\
-J&=\max\{32L^2,\,6W,\,6\mathcal B_R(W),\,12R(W+6R+10)\}.
+J&=\max\lbrace 32L^2,\,6W,\,6\mathcal{B}_R(W),\,12R(W+6R+10)\rbrace.
 \end{aligned}
 $$
 
-**Height.** For every seven-tuple in $\mathbb N^7$, $P$ and $\gcd(\gcd(a,b),d)=1$ imply
+**Height.** For every seven-tuple in $\mathbb{N}^7$, $P$ and $\gcd(\gcd(a,b),d)=1$ imply
 
 $$
-\log c\le J,\qquad c\le 3^J\le 3^{L^{10^{18}}}<U.
+\log c\le J,\qquad c\le 3^J\le 3^{L^{10^{18}}}\lt U.
 $$
 
-The logarithm is real and natural. Every power in the second chain is a natural power. The $+1$ is inside the top argument. The last inequality is strict. The body diagonal is exactly the paper’s $G$. There is no premise on the order, prime divisors, location on the surface, smoothness or height of a point.
+The logarithm is real and natural. Every power in the second chain is a natural power. The $+1$ is inside the top argument. The last inequality is strict. The paper denotes the body diagonal by $c$ and uses $G$ as the loop variable for its possible values. There is no premise on the order, prime divisors, location on the surface, smoothness or height of a point.
 
-**Search.** For each natural $u$, `ByBody.enumerate u` lists a candidate exactly once if $P$ holds, $\gcd(a,b,d)=1$, $a\le b\le d$ and $c\le u$, and zero times otherwise. `ByBody.first? u` is its optional head. `ByBody.decideAt u` returns true precisely when this option has a value. For each $u\in\{3^J,U\}$ the resulting statement is
+**Search.** For each natural $u$, `ByBody.enumerate u` lists a candidate exactly once if $P$ holds, $\gcd(a,b,d)=1$, $a\le b\le d$ and $c\le u$, and zero times otherwise. `ByBody.first? u` is its optional head. `ByBody.decideAt u` returns true precisely when this option has a value. For each $u\in\lbrace 3^J,U\rbrace$ the resulting statement is
 
 $$
 \mathrm{decideAt}(u)=\mathrm{true}
 \quad\Longleftrightarrow\quad
-\exists\,a,b,d,p,q,r,c\in\mathbb N,\quad P(a,b,d,p,q,r,c).
+\exists\,a,b,d,p,q,r,c\in\mathbb{N},\quad P(a,b,d,p,q,r,c).
 $$
 
 There is **no** gcd or ordering test on the right. Every positive integral solution is a positive integral multiple of a primitive one. Its class under permutation and positive real scaling has just one representative on the list at $U$. The three loops use an inclusive cutoff, hence the proof uses only $c\le U$ here. A second algorithm loops over triples of edges. Its Boolean agrees at every cutoff.
 
-**Finiteness and scaling.** Every length of a primitive solution is $<U$. The sets of labelled primitive solutions and of real similarity classes represented by integral solutions are finite. A positive rational solution can be scaled into the integral domain. Taking absolute values of a rational solution with all entries nonzero also gives a positive one. For every such signed tuple the projective logarithmic height is bounded by $J$. If a positive integral solution exists, its multiples have arbitrarily large body diagonal. The theorem supplies no uniform bound on those multiples.
+**Finiteness and scaling.** Every length of a primitive solution is strictly less than $U$. The sets of labelled primitive solutions and of real similarity classes represented by integral solutions are finite. Clearing denominators turns any positive rational solution into an integral solution. Taking absolute values of a rational solution with all entries nonzero also gives a positive one. For every such signed tuple the projective logarithmic height is bounded by $J$. If a positive integral solution exists, its multiples have arbitrarily large body diagonal. The theorem supplies no uniform bound on those multiples.
 
 ### Lean declarations
 

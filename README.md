@@ -23,13 +23,13 @@ $$
 **Theorem.** Every primitive perfect cuboid satisfies
 
 $$
-\boxed{c<T_6(10^{21}+1)}.
+\boxed{c\lt T_6(10^{21}+1)}.
 $$
 
-The full result has more information. For $L=T_5(10^{21})$ and the explicit [integer $J$](FORMAL_VERIFICATION.md#2-complete-mathematical-specification) the proof gives
+Let $L=T_5(10^{21})$. For the integer $J$ given in the [complete specification](FORMAL_VERIFICATION.md#2-complete-mathematical-specification), the proof gives the stronger chain
 
 $$
-\log c\le J,\qquad c\le 3^J\le 3^{L^{10^{18}}}<T_6(10^{21}+1).
+\log c\le J,\qquad c\le 3^J\le 3^{L^{10^{18}}}\lt T_6(10^{21}+1).
 $$
 
 Every integral solution scales down to a primitive one. Ordering its edges then gives a unique representative up to permutation and positive real scaling. Thus the similarity classes are finite. Without primitivity, any one integral solution would have multiples of arbitrarily large height.

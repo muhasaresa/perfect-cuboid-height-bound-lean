@@ -15,9 +15,11 @@ $$
 
 Each right side has degree at most two and coefficient 1-norm at most nine. For any $B\ge1$, the two estimates $h(x),h(y)\le B$ imply $h(d/r)\le B+1$ and $h(c/r)\le B+2$. The remaining coordinates divided by r have height at most $2B+3$. [ChartHeight](CuboidHeight/ChartHeight.lean) gives $h(s_i/c)\le 8B$ for each of the six lengths. This needs no primitivity hypothesis.
 
-Let $m=1024L^2$ and $B=\max\{W,\mathcal B_m(W),2m(W+6m+10)\}$. For $L\ge1000$, [ProjectionBudget](CuboidHeight/ProjectionBudget.lean) proves $8m\le R$ and hence
+Let $m=1024L^2$ and $B=\max\lbrace W,\mathcal{B}_m(W),2m(W+6m+10)\rbrace$. For $L\ge1000$, [ProjectionBudget](CuboidHeight/ProjectionBudget.lean) proves $8m\le R$ and hence
 
-$$8B\le\max\{W,\mathcal B_R(W),2R(W+6R+10)\}.$$
+$$
+8B\le\max\lbrace W,\mathcal{B}_R(W),2R(W+6R+10)\rbrace.
+$$
 
 ## Lemma 6 replaced by a pointwise projection
 
@@ -32,7 +34,7 @@ A separate choice for each parameter and point is enough to prove the universal 
 
 ## Lemma 7 replaced by an integral pencil
 
-For $d=\deg_U H$, use the $16d$ monomials $U^j\prod_{i\in S} w_i$ with $j<d$ and $S\subseteq\{0,1,2,3\}$. They span the terms needed for multiplication and include 1. Linear independence is unnecessary. The square equations and H reduce all products after clearing the leading coefficient of H twice.
+For $d=\deg_U H$, use the $16d$ monomials $U^j\prod_{i\in S} w_i$ with $j\lt d$ and $S\subseteq\lbrace 0,1,2,3\rbrace$. They span the terms needed for multiplication and include 1. Linear independence is unnecessary. The square equations and H reduce all products after clearing the leading coefficient of H twice.
 
 [The pencil](CuboidHeight/Pencil.lean) has a nonzero determinant F. Indeed at t the diagonal parameter is scaled by a nonzero scalar and the characteristic polynomial is monic. Evaluation at the generic point gives an annihilated vector with one entry 1, so F vanishes there. Each entry has degree at most $2L+2$ and coefficient sum at most $2^{2L+D^2+20}$. [Regular.eliminate](CuboidHeight/Eliminate.lean) bounds the determinant degree by m and its coefficient sum by $2^{L_1}$ using $n!\le 2^{n^2}$.
 

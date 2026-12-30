@@ -37,6 +37,26 @@ def links(files):
     print("Local documentation links", count)
 
 
+def math_displays(files):
+    # Markdown and the browser can treat a less-than sign before a
+    # letter as HTML, even inside a mathematical expression.
+    top = files["README.md"].decode()
+    report = files["FORMAL_VERIFICATION.md"].decode()
+    require(r"\boxed{c\lt T_6(10^{21}+1)}" in top, "boxed bound")
+    prefix = r"\log c\le J,\qquad c\le 3^J\le 3^{L^{10^{18}}}\lt "
+    require(prefix + "T_6(10^{21}+1)" in top and prefix + "U." in report,
+            "strict endpoint of the height chain")
+    for n, data in files.items():
+        if not n.endswith(".md"):
+            continue
+        prose = strip_code(data.decode())
+        for item in re.finditer(r"^\$\$\n(.*?)\n^\$\$$|\$([^$\n]+)\$", prose, re.M | re.S):
+            expr = item[1] or item[2]
+            require(not re.search(r"<[A-Za-z]|\\[{}]", expr), (n, expr))
+        require(not re.search(r"\[[^\]\n]*\$[^\]\n]*\]\(", prose), (n, "math inside a link"))
+    print("Checked the displayed strict bound and Markdown delimiters")
+
+
 def compact(s):
     return "".join(s.split())
 
@@ -87,4 +107,5 @@ if __name__ == "__main__":
             ast.parse(data, filename=n)
     links(files)
     client_text(files)
+    math_displays(files)
     evidence(files)
