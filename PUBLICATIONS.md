@@ -6,7 +6,20 @@ Lawrence Sarsam · Independent Researcher, United Kingdom · [ORCID](https://orc
 
 ## Software
 
-The first software release is in preparation. Identify this candidate by its full Git commit. The [releases page](https://github.com/muhasaresa/perfect-cuboid-height-bound-lean/releases) will list the published version. The internal `0.1.0` in [lakefile.toml](lakefile.toml) identifies the original Lake package configuration. The public software release has its own numbering.
+Cite Lawrence Sarsam, *A Formally Verified Explicit Height Bound and Decision Procedure for the Perfect Cuboid Problem*, Lean 4 software, version 1.0.0, 2026. [Release page](https://github.com/muhasaresa/perfect-cuboid-height-bound-lean/releases/tag/v1.0.0) · [Citation metadata](CITATION.cff).
+
+```bibtex
+@misc{SarsamCuboidLean,
+  author       = {Sarsam, Lawrence},
+  title        = {A Formally Verified Explicit Height Bound and Decision
+                  Procedure for the Perfect Cuboid Problem},
+  year         = {2026},
+  howpublished = {Lean 4 software, version 1.0.0},
+  url          = {https://github.com/muhasaresa/perfect-cuboid-height-bound-lean/releases/tag/v1.0.0}
+}
+```
+
+For exact reproduction include the Git commit and archive digest listed in the release. The internal `0.1.0` in [lakefile.toml](lakefile.toml) identifies the original Lake package configuration. The public software release has its own numbering.
 
 ## Version 2 of the paper
 

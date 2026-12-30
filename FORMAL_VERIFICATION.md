@@ -2,7 +2,7 @@
 
 **A Formally Verified Explicit Height Bound and Decision Procedure for the Perfect Cuboid Problem**
 
-Lawrence Sarsam · [Public software](https://github.com/muhasaresa/perfect-cuboid-height-bound-lean) · Version 1.0.0 candidate
+Lawrence Sarsam · [Public software](https://github.com/muhasaresa/perfect-cuboid-height-bound-lean) · Version 1.0.0
 
 The height bound and the correctness of the terminating decision procedure are unconditional mathematical results in the stated foundations. The theorem leaves open whether a perfect cuboid exists. All runs below were computer-assisted, with AI assistance in the mathematical work, implementation and verification. They do not establish independent human peer review.
 
@@ -15,7 +15,7 @@ This report concerns the proof sources identified by the following two SHA-256 d
 | [Proofs, scripts, tests and pins](manifests/primary.sha256) | 161 | `c5e9fe273bc64fcdac019e08a00a56301caa7af0c2cccbbfecb24bf496b362b9` |
 | [Supplementary verification](manifests/supplementary.sha256) | 10 | `5b440f69e2a08b3c0a9196aa09833f253973466301359e6c5cd4d81230d40130` |
 
-The source candidate is identified by its full Git commit. The [distribution procedure](DISTRIBUTION.md) compares the published files with the Git blobs and recreates the ZIP. Paths below start at the project root. The [source record](SOURCES.md) identifies the earlier conditional result on [Zenodo](https://doi.org/10.5281/zenodo.25050637) and [Hexagon](https://hexagonmath.org/2612.01758v1). The V1 numbers used in the proof notes differ from the [Version 2 index](CORRESPONDENCE.md).
+For the Git commit and the archive checksum use the [v1.0.0 release](https://github.com/muhasaresa/perfect-cuboid-height-bound-lean/releases/tag/v1.0.0). The [distribution procedure](DISTRIBUTION.md) compares the published files with the Git blobs and recreates the ZIP. Paths below start at the project root. The [source record](SOURCES.md) identifies the earlier conditional result on [Zenodo](https://doi.org/10.5281/zenodo.25050637) and [Hexagon](https://hexagonmath.org/2612.01758v1). The V1 numbers used in the proof notes differ from the [Version 2 index](CORRESPONDENCE.md).
 
 ## 2. Complete mathematical specification
 
@@ -167,16 +167,37 @@ These are file counts by role for the two frozen input sets. The first three row
 
 Follow [the complete commands](REPRODUCE.md) on Linux x86-64 with the pinned Lean bundle. For one run allow about 35 GiB of disk, 16 GiB of memory and access to swap. The principal command after package preparation is `bash scripts/replay.sh --kernel`. The supplementary proof check is `bash verification/run.sh`. Only the strict build has the axiom properties reported here.
 
+After checking the SHA-256 of `cuboid-height-lean.zip` against the release and the paper, use a fresh directory. These are the manuscript's commands. The optional client and specification tests follow the strict replay. The last command runs the supplementary checkers.
+
+```bash
+set -euo pipefail
+python3 -m zipfile -e cuboid-height-lean.zip local-proof
+cd local-proof/lean_height_bound
+python3 -B tools/distribution.py --fresh
+export LEAN_NUM_THREADS=2
+python3 -B tools/fetch_pins.py
+lake exe cache get
+bash scripts/replay.sh --kernel
+bash scripts/lean.sh Tests/Standalone.lean
+lake env python3 verification/specification.py
+bash verification/run.sh
+```
+
+See [Reproduction](REPRODUCE.md#inspect-the-export) to compare the export directly with the separate transcription of 51 declarations.
+
 ### Reference runs on the frozen inputs
 
-Two independent directories were used on 30 December 2026. Each began with the nine pinned packages including Mathlib available from cache. The build fetched and prepared the arithmetic and geometric dependencies and compiled all required local and external modules afresh. Temporary Lake setup data were compressed and checked after compilation to conserve disk space. The measurements are elapsed time and GNU time maximum resident set size, including mapped files.
+Three builds ran in separate directories on Linux x86-64 on 30 December 2026. The first two used an existing cache of the nine pinned packages, including Mathlib. The third used an anonymous clone of the first public commit, `9c6cd614b606`, and a fresh Lean installation. Fetching the packages and restoring 9,117 files from the public cache took 2 min 45 s in that run. All three builds used the same 171 frozen inputs. The subsequent edits concerned the documentation, its checks, the citation and the distribution manifest.
+
+Times start after package preparation. They include fetching the arithmetic and geometric inputs, compiling the required external and local modules afresh, and running the indicated checks. The two columns for peak memory give the maximum resident set sizes reported by GNU time, including mapped files. Some temporary Lake setup data were compressed after compilation to conserve space.
 
 | Source | Strict build and kernel | Peak KiB | Export and both checkers | Peak KiB |
 |---|---:|---:|---:|---:|
-| Clean checkout | 1 h 32 min 51 s | 8,830,344 | 34 min 18 s | 8,934,816 |
+| Initial clean checkout | 1 h 32 min 51 s | 8,830,344 | 34 min 18 s | 8,934,816 |
 | Extracted proof sources outside Git | 1 h 23 min 06 s | 9,621,708 | 35 min 27 s | 9,680,096 |
+| Anonymous public clone | 1 h 27 min 33 s | 9,623,808 | 35 min 27 s | 9,670,668 |
 
-The six audit logs and specification output agreed byte for byte. The [object comparison](BUILD_COMPARISON.md) matched 1,434 arithmetic, 626 classification and 86 local modules and all 93,468 constant records, including 17,543 in private parts. Only diagnostic paths and associated offsets differed in auxiliary data for 33 modules. The 33,531-row module inventory reproduced the expected digest. The supplementary runs agreed on the controls, traversal, inventory, name list, Nanoda output, compressed export and the Lean4Lean addition count.
+The six audit logs and the independent specification output agreed byte for byte across the three builds. The [object comparison](BUILD_COMPARISON.md) matched 1,434 arithmetic, 626 classification and 86 local modules and all 93,468 constant records, including 17,543 in private parts. Only diagnostic paths and associated offsets differed in auxiliary data for 33 modules. The 33,531-row module inventory reproduced the expected digest. The supplementary runs agreed on the controls, traversal, inventory, name list, Nanoda output, compressed export and the Lean4Lean addition count.
 
 ### Reading the evidence
 

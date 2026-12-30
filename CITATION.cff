@@ -2,14 +2,15 @@ cff-version: 1.2.0
 message: "Please cite this software release and name its version. Cite the mathematical paper separately."
 type: software
 title: "A Formally Verified Explicit Height Bound and Decision Procedure for the Perfect Cuboid Problem"
-version: "1.0.0-rc.1"
+version: "1.0.0"
+date-released: "2026-12-30"
 authors:
   - family-names: Sarsam
     given-names: Lawrence
     affiliation: "Independent Researcher, United Kingdom"
     orcid: "https://orcid.org/0009-0002-7019-8844"
 repository-code: "https://github.com/muhasaresa/perfect-cuboid-height-bound-lean"
-url: "https://github.com/muhasaresa/perfect-cuboid-height-bound-lean/releases"
+url: "https://github.com/muhasaresa/perfect-cuboid-height-bound-lean/releases/tag/v1.0.0"
 license: Apache-2.0
 abstract: >-
   Lean 4 formalisation of an unconditional explicit height bound for

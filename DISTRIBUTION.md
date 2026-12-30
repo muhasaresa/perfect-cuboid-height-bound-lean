@@ -1,6 +1,6 @@
 # Distribution and integrity
 
-This source candidate can be distributed as a reproducible `cuboid-height-lean.zip`. The ZIP contains exactly the tracked file bytes under a single `lean_height_bound/` prefix. The Git checkout itself is already the project root.
+Each release associates one Git commit with a reproducible `cuboid-height-lean.zip`. The [release page](https://github.com/muhasaresa/perfect-cuboid-height-bound-lean/releases/tag/v1.0.0) records the full commit and SHA-256. The ZIP contains exactly the tracked file bytes under a single `lean_height_bound/` prefix. The Git checkout itself is already the project root.
 
 ## Unchanged proof inputs
 

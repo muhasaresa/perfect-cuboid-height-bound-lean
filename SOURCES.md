@@ -17,4 +17,4 @@ The numerical target comes from Lawrence Sarsam's conditional paper (Version 1, 
 | [Sato v1](https://hexagonmath.org/pdf/2612.00964v1) | cbfe0a499d8894ec935e4459ff5fa2a88943008b9dd1c4e0617aae773d9dca77 |
 | [Sato v2](https://hexagonmath.org/pdf/2612.00964v2) | 1dee8e1087912d4430cfbf8de2603cce56dcc2a556bc80a3ce3c884be8af6d88 |
 
-Running the preprint's `python verify.py --sources statements_only.tar.gz sato-v1.pdf` succeeded. The three chart tuples (degree, coefficient 1-norm, content, primitive norm) were (8,23552,64,368), (8,1264,4,316), (8,96,4,24). This is an independent calculation, outside the Lean proof.
+In the Version 1 source directory from Zenodo, `python verify.py --sources statements_only.tar.gz sato-v1.pdf` succeeded with the Alpöge archive and Sato v1 PDF identified above. The three chart tuples (degree, coefficient 1-norm, content, primitive norm) were (8,23552,64,368), (8,1264,4,316), (8,96,4,24). This is an independent calculation, outside the Lean proof.

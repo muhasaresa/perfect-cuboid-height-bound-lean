@@ -36,7 +36,7 @@ Every integral solution scales down to a primitive one. Ordering its edges then 
 
 The verified [algorithm](SEARCH.md) can use either $3^J$ or $U=T_6(10^{21}+1)$ as an inclusive cutoff. Its result is true exactly when **any** positive integral solution exists. The program is total. Evaluating the exhaustive search at either cutoff is computationally infeasible. **Neither cutoff was evaluated.** The verification supplies neither an example nor a proof of nonexistence.
 
-This is the source candidate for software **v1.0.0** for **Version 2 of the mathematical manuscript**. It proves the unconditional counterpart of the author's [original conditional result](https://hexagonmath.org/2612.01758v1) ([Zenodo](https://doi.org/10.5281/zenodo.25050637)). The [paper and software record](PUBLICATIONS.md) distinguishes the versions. The numerical bound is unchanged.
+This is software **v1.0.0** for **Version 2 of the mathematical manuscript**. It proves the unconditional counterpart of the author's [original conditional result](https://hexagonmath.org/2612.01758v1) ([Zenodo](https://doi.org/10.5281/zenodo.25050637)). The [paper and software record](PUBLICATIONS.md) distinguishes the versions. The numerical bound is unchanged.
 
 ## Where to read the proof
 
@@ -95,11 +95,11 @@ end ByBody
 
 ## Quick start
 
-Use a fresh directory on Linux x86-64. Install the [official Lean 4.36.0 release](https://github.com/leanprover/lean4/releases/tag/v4.36.0), with its `bin` directory first on the search path, plus Bash, Git, Python 3.9 or later, GNU coreutils, findutils, diff, grep, sed and awk. Downloads use public HTTPS. The supplementary checks also use zstd. See [Reproduction](REPRODUCE.md) for archive verification, expected output, resource use and troubleshooting.
+Use a fresh directory on Linux x86-64. Install the [official Lean 4.36.0 release](https://github.com/leanprover/lean4/releases/tag/v4.36.0), with its `bin` directory first on the search path, plus Bash, Git, Python 3.9 or later, GNU coreutils, findutils, diff, grep, sed, awk, tar, curl and zstd. Downloads use public HTTPS. See [Reproduction](REPRODUCE.md) for archive verification, expected output, resource use and troubleshooting.
 
 ```bash
 set -euo pipefail
-git -c core.autocrlf=false clone --branch main --depth 1 https://github.com/muhasaresa/perfect-cuboid-height-bound-lean.git
+git -c core.autocrlf=false clone --branch v1.0.0 --depth 1 https://github.com/muhasaresa/perfect-cuboid-height-bound-lean.git
 cd perfect-cuboid-height-bound-lean
 git rev-parse HEAD
 python3 -B tools/distribution.py --fresh --git
@@ -111,11 +111,11 @@ bash scripts/replay.sh --kernel
 bash scripts/lean.sh Tests/Standalone.lean
 ```
 
-The [distribution guide](DISTRIBUTION.md) also explains how to create and verify a source ZIP. This checkout precedes the tagged release. Use its full Git commit to identify it.
+Alternatively download [`cuboid-height-lean.zip`](https://github.com/muhasaresa/perfect-cuboid-height-bound-lean/releases/download/v1.0.0/cuboid-height-lean.zip) and follow the [ZIP instructions](REPRODUCE.md#source-zip). Both routes provide the same project. Compare the printed Git commit or ZIP digest with the [release record](https://github.com/muhasaresa/perfect-cuboid-height-bound-lean/releases/tag/v1.0.0).
 
-A plain `lake build` builds only the local mathematical library. The full command above also prepares and builds the external proofs, runs the clients, checks the certificates and dependencies and reconstructs the proof closure in an empty Lean kernel. The output includes three expected unsuccessful name lookups before the actual solutions are imported. Expect `Kernel replay passed for 56 theorems` at the end of the strict replay.
+A plain `lake build` builds only the local mathematical library. The full command above also prepares and builds the external proofs, runs the clients, checks the certificates and dependencies and reconstructs the proof closure in an empty Lean kernel. The tests deliberately look up three missing solution names in the statements-only environment before importing the proofs. Expect `Kernel replay passed for 56 theorems` at the end of the strict replay.
 
-Allow about **35 GiB of free storage** and **16 GiB of memory with swap available**. With the nine pinned packages present, two clean Linux builds of these inputs took about 83–93 minutes each with two Lean threads. The optional export and two additional checkers took about 34–36 minutes combined in those runs. Times exclude downloads and vary by host.
+Allow about **35 GiB of free storage** and **16 GiB of memory with swap available**. With the nine pinned packages present, three clean Linux builds of these inputs took about 83–93 minutes each with two Lean threads. The optional export and two additional checkers took about 34–35 minutes combined in those runs. These measurements exclude the Lean download and initial package preparation. Times vary by host.
 
 ### Check a client and the statements
 

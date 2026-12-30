@@ -26,17 +26,34 @@ The Lean revision is `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`. Keep the bundle
 
 ```bash
 set -euo pipefail
-git -c core.autocrlf=false clone --branch main --depth 1 https://github.com/muhasaresa/perfect-cuboid-height-bound-lean.git
+git -c core.autocrlf=false clone --branch v1.0.0 --depth 1 https://github.com/muhasaresa/perfect-cuboid-height-bound-lean.git
 cd perfect-cuboid-height-bound-lean
 git rev-parse HEAD
 python3 -B tools/distribution.py --fresh --git
 ```
 
-Record the commit for comparison. This candidate precedes the tagged release.
+Compare the commit with the [release](https://github.com/muhasaresa/perfect-cuboid-height-bound-lean/releases/tag/v1.0.0). Continue at [Strict build](#strict-build).
 
 ## Source ZIP
 
-You can also [recreate the ZIP](DISTRIBUTION.md) from a clean Git checkout. Verify it with the distribution tool before starting the build.
+The curated release file has a fixed name and a top-level directory `lean_height_bound/`. GitHub's automatic source archives have their own formats and checksums. Compare the SHA-256 with the value printed in the paper or another trusted record of the release before running code. The two downloads below have the same host.
+
+If you have a recent authenticated GitHub CLI, you can also [verify the release attestation](https://cli.github.com/manual/gh_release_verify-asset) from the download directory with `gh release verify-asset v1.0.0 cuboid-height-lean.zip --repo muhasaresa/perfect-cuboid-height-bound-lean`. This optional check binds the downloaded file to the GitHub release. The build and the downloads below require no GitHub account.
+
+```bash
+set -euo pipefail
+base=https://github.com/muhasaresa/perfect-cuboid-height-bound-lean/releases/download/v1.0.0
+for file in SHA256SUMS cuboid-height-lean.zip; do
+  curl -fLSs --retry 3 "$base/$file" -o "$file"
+done
+test "$(grep -Ec '^[0-9a-f]{64}  cuboid-height-lean\.zip$' SHA256SUMS)" = 1
+grep -E '^[0-9a-f]{64}  cuboid-height-lean\.zip$' SHA256SUMS | sha256sum -c -
+python3 -m zipfile -t cuboid-height-lean.zip
+mkdir local-proof
+python3 -m zipfile -e cuboid-height-lean.zip local-proof
+cd local-proof/lean_height_bound
+python3 -B tools/distribution.py --fresh --check-zip ../../cuboid-height-lean.zip
+```
 
 ## Strict build
 
@@ -55,9 +72,9 @@ bash scripts/replay.sh --kernel
 bash scripts/lean.sh Tests/Standalone.lean
 ```
 
-1. [fetch_pins.py](tools/fetch_pins.py) creates shallow Git checkouts of the nine packages from [lake-manifest.json](lake-manifest.json). Use this optional shortcut once, before Lake populates the directory. The usual `lake exe cache get` can also obtain the packages itself. The cache is Mathlib's public cache. A comment in the replay script refers to a local copy of it.
+1. [fetch_pins.py](tools/fetch_pins.py) creates shallow Git checkouts of the nine packages from [lake-manifest.json](lake-manifest.json). Use this optional shortcut once, before Lake populates the directory. The usual `lake exe cache get` can also obtain the packages itself. The cache is Mathlib's public cache. The references in the scripts to a private cache mean a local copy of this public data.
 2. [replay.sh](scripts/replay.sh) checks versions and tracked sources. It prepares [abc-lean and the bridges](scripts/prepare_inputs.py) in `.local/abc` and [the strict Sato port](scripts/prepare_sato.py) in `.local/kernel-sato`. These share this checkout's pinned package directory. A fresh build needs no other sources or credentials. See [Third-party material](THIRD_PARTY.md) for upstream terms.
-3. The script compiles the proofs and runs the [ordered checks](RECHECK.md). Three `#check_failure` tests deliberately look up missing solution names before the imports that prove them. A successful run exits zero and reports `Kernel replay passed for 56 theorems`. A bare `lake build` stops short of the integration proofs.
+3. The script compiles the proofs and runs the [ordered checks](RECHECK.md). Three `#check_failure` tests deliberately look up missing solution names before the imports that prove them. Expect `Unknown identifier` messages for these tests and linter warnings from upstream dependencies. A successful run exits zero and reports `Kernel replay passed for 56 theorems`. A bare `lake build` stops short of the integration proofs.
 4. [Standalone.lean](Tests/Standalone.lean) imports only `Inputs.Main` and proves the seven-variable conclusion with a tower defined by iteration. Expect `propext`, `Classical.choice` and `Quot.sound` for `Independent.strict`. Check additional clients with `bash scripts/lean.sh YourFile.lean` from this directory.
 
 The strict run generates `.lake/build/` logs for interfaces, certificates, the release audit, proof paths, body audit and kernel replay. The [axiom list](evidence/axioms.txt) is the sorted set of `AUDIT` lines. To check the output against the recorded evidence, run
@@ -107,9 +124,9 @@ Look for `External checks passed`, 160,631 declarations from Nanoda and 155,941 
 
 ## Resource planning and troubleshooting
 
-Allow about 35 GiB of free disk for a single run and 16 GiB of memory with swap available. One installation occupied about 3 GiB. The package cache used about 7 GiB and the local and two dependency builds about 1.7 GiB excluding temporary Lake setup files. The latter files added about 10.5 GiB before compression. The compressed proof export occupies about 302 MiB. Leave both numerical cutoffs symbolic.
+Allow about 35 GiB of free disk for a single run and 16 GiB of memory with swap available. An unpacked Lean installation occupied about 3 GiB. The nine packages with cached objects used about 7.3 GiB. The local library and the two dependencies used about 1.7 GiB excluding temporary Lake setup files. These temporary files alone added about 10.5–12.8 GiB, depending on the build path. The compressed proof export occupies about 302 MiB. Leave both numerical cutoffs symbolic.
 
-On two Linux reference builds with the nine packages ready, the strict pass took about 83–93 minutes and the external checks 34–36 minutes. The peak resident set reported by GNU time was under 10 GiB in those runs, including mapped files. Allow extra time for downloads and [supplementary checks](FORMAL_VERIFICATION.md).
+On three Linux builds with the nine packages ready, the strict pass took about 83–93 minutes and the external checks 34–35 minutes. The peak resident set reported by GNU time was under 10 GiB in those runs, including mapped files. The [timing table](FORMAL_VERIFICATION.md) gives the individual results. Allow extra time for the toolchain download and initial package preparation.
 
 * **Interrupted checkout or digest failure.** Check the URL, revision, line endings and disk space. Use a fresh directory for an interrupted preparation. Preserve the original manifest and expected hashes. A source mismatch needs investigation before a build can be trusted.
 * **Missing modules.** Confirm that `lean --version` reports the expected revision and that the strict script completed. Use the wrapper to import `Inputs.Main` because these modules have separate build directories.
