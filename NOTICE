@@ -1,0 +1,30 @@
+A Formally Verified Explicit Height Bound and Decision Procedure for the Perfect Cuboid Problem
+Lawrence Sarsam, Independent Researcher, United Kingdom
+https://github.com/muhasaresa/perfect-cuboid-height-bound-lean
+
+Original software contributions are provided under the Apache License,
+Version 2.0, to the extent of the author's rights. Original academic
+documentation is provided under CC BY 4.0. See THIRD_PARTY.md for the
+scope, adaptations, upstream sources and licences.
+
+This distribution includes code adapting parts of
+Perfect cuboid curves in Lean
+Copyright 2026 Shuma Sato
+https://github.com/aomussi/perfect-cuboid-lean
+
+The adaptation changes finite computations and chart proofs, adds proof
+certificates and uses a common Mathlib revision. The build also uses
+Guanghao Li and contributors' Riemann–Roch library as ported by Sato.
+
+The mathematical dependencies include work of Levent Alpöge and
+collaborators with Claude, Luke Sernau with Claude, Andrew V. Sutherland
+and Shuma Sato. The Lean, Mathlib and other upstream projects retain
+their respective notices. See the following unmodified notices.
+
+    licenses/AAC-NOTICE.txt
+    licenses/abc-lean-NOTICE.txt
+    licenses/Sato-NOTICE.txt
+
+The separately hosted bridge and solution sources are obtained from
+their upstream provider during preparation. They are excluded from this
+distribution. Nothing here changes the terms of upstream material.

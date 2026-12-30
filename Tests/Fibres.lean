@@ -1,0 +1,39 @@
+import CuboidHeight
+
+open CuboidHeight CuboidHeight.Elimination
+
+#print axioms root_den_le
+#print axioms root_num_le
+#print axioms log_two_power
+#print axioms root_height
+#print axioms pack_monomial
+#print axioms coeff_pack
+#print axioms coeff_iter
+#print axioms degree_pair
+#print axioms degree_iter_coeff_add
+#print axioms degree_iter
+#print axioms degree_iter_coeff
+#print axioms eval_pack
+#print axioms eval_iter
+#print axioms Size.rename
+#print axioms le_W
+#print axioms leading_bound
+#print axioms fibre_cases
+#print axioms cover_of_regular
+#print axioms curve_of_regular
+#print axioms factor_zero
+#print axioms iter_map
+#print axioms iter_map_leading
+#print axioms degree_pos_of_good
+#print axioms regular_factor
+#print axioms Regular.factor
+#print axioms Good.sign
+#print axioms ExtendsBy.extend
+#print axioms Good.extend_square
+#print axioms Good.extend_family
+#print axioms eval_mem
+#print axioms eval_int_mem
+#print axioms Good.lift_cover
+#print axioms graph_of_zero
+#print axioms lift_mem
+#print axioms Good.strict

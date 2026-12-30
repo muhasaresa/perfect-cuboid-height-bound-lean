@@ -1,0 +1,64 @@
+TARGET VojtaConjecture.statement
+TARGET EffectiveMordell.statement
+TARGET MordellPlaneCurves.statement
+TARGET Theorems.vojta_explicit
+TARGET Theorems.mordell_effective
+TARGET Theorems.riemannRoch_genus
+TARGET CuboidHeight.Inputs.verified_plane
+TARGET CuboidHeight.Inputs.verified_plane_max
+TARGET CuboidHeight.Inputs.verified_surface
+TARGET CuboidHeight.theoremOne_of_genus
+TARGET CuboidHeight.heightBound_of_genus
+TARGET CuboidHeight.enumeration_of_genus
+TARGET CuboidHeight.decision_of_genus
+TARGET CuboidCurves.GaussBonnet.CuboidSections.AdmitsBallPullback.classified
+TARGET CuboidHeight.Comparison.genus_of_pullback
+TARGET CuboidHeight.Comparison.genus_of_charts
+TARGET CuboidCurves.Lauricella.Room.surfaceCharts
+TARGET CuboidCurves.Paper.geometricOpen_eq_nondegenerate
+TARGET CuboidHeight.Comparison.rational_open
+TARGET CuboidHeight.complex_genus
+TARGET CuboidHeight.lemmaTwo
+TARGET CuboidHeight.propositionNine
+TARGET CuboidHeight.theoremOne
+TARGET CuboidHeight.heightBound
+TARGET CuboidHeight.body_diagonal_lt
+TARGET CuboidHeight.enumeration
+TARGET CuboidHeight.decision
+TARGET CuboidHeight.ByBody.enumeration
+TARGET CuboidHeight.ByBody.decision
+TARGET CuboidHeight.ByBody.enumeration_J
+TARGET CuboidHeight.ByBody.decision_J
+TARGET CuboidHeight.Test.manuscript_checked
+TARGET CuboidHeight.Independent.strict
+TARGET CuboidHeight.Test.raw_checked
+TARGET CuboidHeight.Test.Paper.checked
+TARGET CuboidHeight.Test.decision_checked
+TARGET CuboidHeight.Test.chain_checked
+TARGET CuboidHeight.Candidate.Solution.primitive_scale
+TARGET CuboidHeight.Candidate.Solution.unbounded
+TARGET CuboidHeight.Candidate.Similar.perm
+TARGET CuboidHeight.Chart.Equations.primitive
+TARGET CuboidHeight.Represents.height
+TARGET CuboidHeight.strict_rational_iff
+TARGET CuboidHeight.Chart.Strict.cut_iff
+TARGET CuboidHeight.rational_curve_of_cover
+TARGET CuboidHeight.propositionNine_rational
+TARGET CuboidHeight.projective_bound
+TARGET CuboidHeight.all_lengths_lt
+TARGET CuboidHeight.finite_primitive
+TARGET CuboidHeight.finite_similarity
+TARGET CuboidHeight.ByBody.similarity_enumeration
+TARGET CuboidHeight.ByBody.decision_rational
+TARGET CuboidHeight.Test.rational_checked
+TARGET CuboidHeight.Test.similarity_checked
+TARGET CuboidHeight.Test.arithmetic_iff
+TARGET CuboidHeight.Test.arithmetic_count
+AXIOM propext
+AXIOM Quot.sound
+AXIOM Classical.choice
+Read 50000 declarations
+Read 100000 declarations
+Read 150000 declarations
+Replaying 158873 declarations from Tests.Release
+Kernel replay passed for 56 theorems

@@ -1,0 +1,27 @@
+154111 constants reachable from CuboidHeight.theoremOne through types and bodies
+PATH CuboidHeight.theoremOne -> CuboidHeight.theoremOne_of_genus
+PATH CuboidHeight.theoremOne -> CuboidHeight.theoremOne_of_genus -> CuboidHeight.theoremOne_of_estimates -> CuboidHeight.theoremOne_of_log -> CuboidHeight.J_le
+PATH CuboidHeight.theoremOne -> CuboidHeight.theoremOne_of_genus -> CuboidHeight.theoremOne_of_estimates -> CuboidHeight.theoremOne_of_log -> CuboidHeight.tower_lt
+PATH CuboidHeight.theoremOne -> CuboidHeight.theoremOne_of_genus -> CuboidHeight.theoremOne_of_estimates -> CuboidHeight.log_bound_of_estimates -> CuboidHeight.height_of_ratios -> CuboidHeight.Primitive.six_ratios
+PATH CuboidHeight.theoremOne -> CuboidHeight.theoremOne_of_genus -> CuboidHeight.Inputs.verified_surface
+PATH CuboidHeight.theoremOne -> CuboidHeight.theoremOne_of_genus -> CuboidHeight.Inputs.verified_surface -> CuboidHeight.Jacobian.surface -> CuboidHeight.Jacobian.vectors
+PATH CuboidHeight.theoremOne -> CuboidHeight.theoremOne_of_genus -> CuboidHeight.Inputs.verified_surface -> CuboidHeight.Jacobian.surface -> CuboidHeight.Jacobian.vectors -> Vojta.exists_logJacobiansLE_of_not_hasSmallRelation
+PATH CuboidHeight.theoremOne -> CuboidHeight.theoremOne_of_genus -> CuboidHeight.propositionNine_of_genus -> CuboidHeight.Elimination.regular_of_critical -> CuboidHeight.Elimination.Regular.bound -> CuboidHeight.Elimination.Chosen.factor -> CuboidHeight.Elimination.Chosen.equation -> CuboidHeight.Elimination.Regular.eliminate
+PATH CuboidHeight.theoremOne -> CuboidHeight.theoremOne_of_genus -> CuboidHeight.propositionNine_of_genus -> CuboidHeight.critical_estimate -> CuboidHeight.Elimination.Factor.bound -> CuboidHeight.Elimination.Factor.discrEq_zero -> CuboidHeight.Elimination.Factor.critical
+PATH CuboidHeight.theoremOne -> CuboidHeight.theoremOne_of_genus -> CuboidHeight.propositionNine_of_genus -> CuboidHeight.critical_estimate -> CuboidHeight.Elimination.Factor.bound -> CuboidHeight.Elimination.Factor.discrEq_ne
+PATH CuboidHeight.theoremOne -> CuboidHeight.theoremOne_of_genus -> CuboidHeight.propositionNine_of_genus -> CuboidHeight.Elimination.regular_of_critical -> CuboidHeight.Elimination.Regular.bound -> CuboidHeight.Elimination.Chosen.absolute
+PATH CuboidHeight.theoremOne -> CuboidHeight.theoremOne_of_genus -> CuboidHeight.propositionNine_of_genus -> CuboidHeight.Elimination.regular_of_critical -> CuboidHeight.Elimination.Regular.bound -> CuboidHeight.Elimination.Chosen.absolute -> CuboidHeight.Inputs.verified_plane
+PATH CuboidHeight.theoremOne -> CuboidHeight.theoremOne_of_genus -> CuboidHeight.propositionNine_of_genus -> CuboidHeight.Elimination.regular_of_critical -> CuboidHeight.Elimination.Regular.bound -> CuboidHeight.Elimination.Chosen.absolute -> CuboidHeight.Inputs.verified_plane -> EffectiveMordell.statement
+PATH CuboidHeight.theoremOne -> CuboidHeight.theoremOne_of_genus -> CuboidHeight.propositionNine_of_genus -> CuboidHeight.Elimination.regular_of_critical -> CuboidHeight.Elimination.Regular.bound -> CuboidHeight.Elimination.Chosen.absolute -> CuboidHeight.Inputs.verified_plane -> EffectiveMordell.statement -> Theorems.mordell_effective
+PATH CuboidHeight.theoremOne -> CuboidHeight.theoremOne_of_genus -> CuboidHeight.propositionNine_of_genus -> CuboidHeight.Elimination.regular_of_critical -> CuboidHeight.Elimination.Regular.bound -> CuboidHeight.Elimination.Chosen.absolute -> CuboidHeight.Inputs.verified_plane -> EffectiveMordell.statement -> Theorems.riemannRoch_genus
+PATH CuboidHeight.theoremOne -> CuboidHeight.lemmaTwo
+PATH CuboidHeight.theoremOne -> CuboidHeight.lemmaTwo -> CuboidHeight.Comparison.genusInput_of_complex -> CuboidHeight.Comparison.genus_eq
+PATH CuboidHeight.theoremOne -> CuboidHeight.lemmaTwo -> CuboidHeight.complex_genus -> CuboidHeight.Comparison.complex_of_pullbacks -> CuboidHeight.Comparison.genus_of_pullback -> CuboidCurves.GaussBonnet.CuboidSections.AdmitsBallPullback.classified
+PATH CuboidHeight.theoremOne -> CuboidHeight.lemmaTwo -> CuboidHeight.complex_genus -> CuboidCurves.Lauricella.Room.surfaceCharts
+SEPARATE CuboidHeight.Inputs.Presentation
+SEPARATE CuboidHeight.Inputs.verified_presentation
+SEPARATE VojtaConjecture.statement
+SEPARATE CuboidHeight.Inputs.verified_plane_max
+SEPARATE MordellPlaneCurves.statement
+SEPARATE CuboidCurves.Paper.geometricOpen_eq_nondegenerate
+Verified 19 proof paths and 6 separate declarations

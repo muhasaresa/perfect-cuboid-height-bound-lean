@@ -1,0 +1,32 @@
+Matched CuboidHeight.Test.reference
+Matched CuboidHeight.Test.raw
+Matched CuboidHeight.Test.reference_eq
+Matched CuboidHeight.Test.Paper.B
+Matched CuboidHeight.Test.Paper.sizes
+Matched CuboidHeight.Test.Paper.budget.match_1
+Matched CuboidHeight.Test.Paper.budget
+Matched CuboidHeight.Test.Paper.statement
+Matched CuboidHeight.Test.Paper.statement_iff
+Matched CuboidHeight.theoremOne
+Matched CuboidHeight.body_diagonal_lt
+Matched CuboidHeight.Test.raw_checked
+Matched CuboidHeight.Test.Paper.checked
+Matched CuboidHeight.Test.manuscript_checked
+Matched CuboidHeight.Test.decision_checked
+Rejected '2 ^ h' changed to '3 ^ h' at Test.reference
+Rejected '0 < d →' changed to '1 < d →' at Test.raw
+Rejected 'p ^ 2 = b' changed to 'p ^ 2 = a' at Test.raw
+Rejected 'Nat.gcd a b' changed to 'Nat.gcd a d' at Test.raw
+Rejected 'tower 6 (10 ^ 21 + 1)' changed to 'tower 6 (10 ^ 21 + 2)' at Test.raw
+Rejected '2000000000' changed to '2000000001' at Paper.B
+Rejected '(x + 10) 6' changed to '(x + 10) 5' at Paper.sizes
+Rejected '40000000000000000' changed to '4000000000000000' at Paper.B
+Rejected '6 * B R W' changed to '5 * B R W' at Paper.budget
+Rejected 'Real.log (c : ℝ) ≤' changed to 'Real.log (c : ℝ) <' at Paper.statement
+Rejected '^ 18' changed to '^ 17' at Paper.statement
+Rejected '< tower 6' changed to '≤ tower 6' at Test.raw
+Rejected '+ 1)) = true ↔' changed to '+ 1)) = true →' at Test.manuscript_checked
+Rejected '= true ↔' changed to '= false ↔' at Test.manuscript_checked
+Rejected '(tower 6 (10 ^ 21 + 1)) = true' changed to '(tower 5 (10 ^ 21 + 1)) = true' at Test.manuscript_checked
+Rejected '∧ 0 < r ∧' changed to '∧ 1 < r ∧' at Test.manuscript_checked
+Rejected all 16 changes to the comparison text

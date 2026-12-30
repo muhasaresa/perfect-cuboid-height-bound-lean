@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Please cite this software release and name its version. Cite the mathematical paper separately."
+type: software
+title: "A Formally Verified Explicit Height Bound and Decision Procedure for the Perfect Cuboid Problem"
+version: "1.0.0-rc.1"
+authors:
+  - family-names: Sarsam
+    given-names: Lawrence
+    affiliation: "Independent Researcher, United Kingdom"
+    orcid: "https://orcid.org/0009-0002-7019-8844"
+repository-code: "https://github.com/muhasaresa/perfect-cuboid-height-bound-lean"
+url: "https://github.com/muhasaresa/perfect-cuboid-height-bound-lean/releases"
+license: Apache-2.0
+abstract: >-
+  Lean 4 formalisation of an unconditional explicit height bound for
+  primitive perfect cuboids, finiteness up to similarity, and correctness
+  of a terminating decision procedure. The existence question remains open.
+keywords:
+  - perfect cuboid
+  - Lean 4
+  - arithmetic geometry
+  - Diophantine equations
+  - explicit height bounds
+  - formal verification

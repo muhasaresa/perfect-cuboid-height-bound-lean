@@ -1,0 +1,36 @@
+name: Source integrity
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  distribution:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Compare the Git tree, manifests and two ZIP builds
+        run: |
+          set -euo pipefail
+          tmp=$(mktemp -d)
+          python3 -B tools/distribution.py --git --fresh --write-zip "$tmp/cuboid-height-lean.zip"
+          python3 -m zipfile -e "$tmp/cuboid-height-lean.zip" "$tmp/unpacked"
+          (cd "$tmp/unpacked/lean_height_bound" && python3 -B tools/distribution.py --fresh --check-zip "$tmp/cuboid-height-lean.zip")
+      - name: Validate the recorded axiom lists and negative controls
+        run: |
+          set -euo pipefail
+          python3 -B scripts/audit_release.py evidence/axioms.txt --standard-only
+          python3 -B scripts/test_audit.py evidence/axioms.txt --standard-only
+      - name: Check scripts and local documentation links
+        run: |
+          set -euo pipefail
+          for file in scripts/*.sh verification/*.sh; do bash -n "$file"; done
+          python3 -B tools/check_docs.py

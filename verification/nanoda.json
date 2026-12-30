@@ -1,0 +1,28 @@
+{
+  "use_stdin": true,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "unsafe_permit_all_axioms": false,
+  "nat_extension": true,
+  "string_extension": true,
+  "print_success_message": true,
+  "pp_declars": [
+    "CuboidHeight.theoremOne",
+    "CuboidHeight.Independent.strict",
+    "CuboidHeight.ByBody.decision",
+    "CuboidHeight.ByBody.decision_J",
+    "CuboidHeight.Test.arithmetic_count",
+    "CuboidHeight.Test.rational_checked",
+    "CuboidHeight.Test.similarity_checked"
+  ],
+  "pp_to_stdout": true,
+  "pp_options": {
+    "proofs": false,
+    "universes": false,
+    "width": 120
+  }
+}

@@ -1,0 +1,20 @@
+Perfect cuboid curves in Lean
+Copyright 2026 Shuma Sato
+https://github.com/aomussi/perfect-cuboid-lean
+
+The original code in this project is distributed under the Apache License,
+Version 2.0. Copyright in third-party material remains with its authors.
+
+The vendor/riemann-roch directory contains a modified version of
+Riemann-Roch for Function Fields, in Lean 4, by Guanghao Li and contributors.
+See vendor/riemann-roch/LICENSE, vendor/riemann-roch/PORT.md and
+replay/riemann-roch-port.json for the upstream revision and changes.
+
+The two patch files in replay/ contain modifications of, and excerpts from,
+AxiomMath/Stacks and AxiomMath/Mordell, distributed under the Apache License,
+Version 2.0. Their license texts are in replay/Stacks-LICENSE and
+replay/Mordell-LICENSE. See replay/README.md for the scope of the changes.
+The statements in replay/alternatives/ are adapted from AxiomMath/Stacks
+under the same Apache License, Version 2.0. Each file identifies the source
+and supplies alternative proofs for the supplementary kernel check.
+The complete Stacks, Mordell and mathlib checkouts are external dependencies.

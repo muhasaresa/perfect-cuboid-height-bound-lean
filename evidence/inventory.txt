@@ -1,0 +1,8 @@
+{'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': '611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9', 'version': '4.36.0'}}
+2068746859 bytes 36611690 expression records
+SHA256 fe09f5f6cb03b62caacfca15a8e8a8c55c358008cab19c19e6c6d08e3d4e0d48
+Axioms Classical.choice Quot.sound propext
+Checked presence of 56 theorem roots with proof values
+Declarations 160631 ('axiom', 3) ('ctors', 2477) ('def', 28260) ('opaque', 3) ('quot', 4) ('recs', 2210) ('thm', 125466) ('types', 2208)
+Direct names 158873 additional recursors 1758
+Inductive blocks 2208 expected declaration additions 155941

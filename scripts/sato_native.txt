@@ -1,0 +1,11 @@
+_private.CuboidCurves.Completeness.0.CuboidCurves.upper4_in_computation._native.native_decide.ax_1_1
+_private.CuboidCurves.CongruenceSubgroups.0.CuboidCurves.ComplexBall.f4_generators_and_closure._native.native_decide.ax_1_1
+_private.CuboidCurves.CuspCounting.0.CuboidCurves.Cusps.cusp_image_table._native.native_decide.ax_1_1
+_private.CuboidCurves.CuspMotionCongruence.0.CuboidCurves.Cusps.cuspMotion_residue_cases._native.native_decide.ax_1_1
+_private.CuboidCurves.Cusps.0.CuboidCurves.Cusps.cusp_residue_tables._native.native_decide.ax_1_1
+_private.CuboidCurves.FiniteGroups.0.CuboidCurves.finite_group_data._native.native_decide.ax_1_1
+_private.CuboidCurves.LambdaInteriorInvolution.0.CuboidCurves.ComplexBall.special_residue_table._native.native_decide.ax_1_1
+_private.CuboidCurves.PlaneInteriorInvolution.0.CuboidCurves.ComplexBall.plane_special_table._native.native_decide.ax_1_1
+_private.CuboidCurves.ProjectiveCongruence.0.CuboidCurves.ComplexBall.stableFourTable._native.native_decide.ax_1_1
+_private.CuboidCurves.ProjectiveCongruence.0.CuboidCurves.ComplexBall.stableTwoFromFourTable._native.native_decide.ax_1_1
+_private.CuboidCurves.Torsion.0.CuboidCurves.torsion_residue_checks._native.native_decide.ax_1_1

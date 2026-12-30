@@ -1,0 +1,42 @@
+import CuboidHeight
+
+open CuboidHeight CuboidHeight.Elimination
+
+#print axioms Size.sum
+#print axioms Size.prod
+#print axioms Size.det
+#print axioms ev_uni
+#print axioms eval_liftT
+#print axioms size_uni
+#print axioms uni_root
+#print axioms eval_pencil
+#print axioms pencil_ne
+#print axioms pencil_zero
+#print axioms pencil_size
+#print axioms Row.atom
+#print axioms Row.add
+#print axioms Row.scale
+#print axioms Row.sum
+#print axioms Acts.scale
+#print axioms Acts.scale_nat
+#print axioms Acts.mul
+#print axioms Acts.sum
+#print axioms Acts.equation
+#print axioms card_basis
+#print axioms family_one
+#print axioms section_size
+#print axioms lc_size
+#print axioms top_power
+#print axioms times_y
+#print axioms act_square
+#print axioms square_actions
+#print axioms rad_action
+#print axioms act_extra
+#print axioms acts_entries
+#print axioms acts_lin
+#print axioms entry_bound
+#print axioms factorial_le_two
+#print axioms determinant_bound
+#print axioms order_le
+#print axioms degree_bound
+#print axioms Elimination.Regular.eliminate

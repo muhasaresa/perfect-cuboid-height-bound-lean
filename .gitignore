@@ -1,0 +1,11 @@
+.lake/
+.local/
+.cache/
+scratch/
+*.olean*
+*.ilean*
+*.trace
+*.log
+__pycache__/
+*.pyc
+.env
