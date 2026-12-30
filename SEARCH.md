@@ -1,10 +1,10 @@
 # Listing and deciding in §7
 
-Numbering in this note follows the [original conditional paper](https://hexagonmath.org/2612.01758v1) for Sarsam’s results. See the [revised index](CORRESPONDENCE.md) for Version 2.
+References to Sarsam's results use the numbering of [Version 1, the conditional paper](https://hexagonmath.org/2612.01758v1). See the [Version 2 index](CORRESPONDENCE.md) for the revised argument.
 
 All loops below take an ordinary natural **inclusive** upper bound on the body diagonal. They are total Lean functions. Use small inputs for execution. Neither cutoff in the public theorems is practical to evaluate.
 
-## The manuscript algorithm
+## The body-diagonal algorithm
 
 [BodyLoop](CuboidHeight/BodyLoop.lean) implements Sarsam's pseudocode in namespace `CuboidHeight.ByBody`. For cutoff u, the index G runs from 1 to u, a from 1 through G−1 and b from a through G−1. Each call to `loop` decreases the number of remaining iterations. Each step is passed the rest of the traversal as a function of `Unit`.
 

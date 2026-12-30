@@ -1,6 +1,6 @@
 # Fingerprints of the published inputs
 
-The numerical target comes from Lawrence Sarsam's conditional paper of 10 December 2026. The [Hexagon v1 PDF](https://hexagonmath.org/pdf/2612.01758v1) and the six files from [Zenodo 25050637](https://doi.org/10.5281/zenodo.25050637) were checked before formalisation. Extracted page text differed only in the first-page Hexagon identifier. The table records the original bytes, followed by other source materials. For the current software use the [distribution manifests](DISTRIBUTION.md).
+The numerical target comes from Lawrence Sarsam's conditional paper (Version 1, 10 December 2026). The [Hexagon v1 PDF](https://hexagonmath.org/pdf/2612.01758v1) and the six files from [Zenodo 25050637](https://doi.org/10.5281/zenodo.25050637) were checked before formalisation. Extracted page text differed only in the first-page Hexagon identifier. The table records the original bytes, followed by other source materials. For the current software use the [distribution manifests](DISTRIBUTION.md).
 
 | File | SHA-256 |
 |---|---|

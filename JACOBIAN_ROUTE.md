@@ -1,12 +1,12 @@
 # Proposition 5 from the log-Jacobian inequality
 
-Numbering in this note follows the [original conditional paper](https://hexagonmath.org/2612.01758v1) for Sarsam’s results. See the [revised index](CORRESPONDENCE.md) for Version 2.
+References to Sarsam's results use the numbering of [Version 1, the conditional paper](https://hexagonmath.org/2612.01758v1). See the [Version 2 index](CORRESPONDENCE.md) for the revised argument.
 
 [Jacobian.surface](Inputs/Direct.lean) proves the alternative in (12)–(13) with the original constants. For every positive primitive integral cuboid either $\log c\le 32L^2$ or there is a nonzero integral polynomial $H$ of total degree at most $L$ and coefficient 1-norm at most $2^L$ with $H(a/r,2d/r)=0$. [The independent test](Tests/Average.lean) spells out these quantifiers and the norm.
 
 ## The change to the argument
 
-The manuscript applies the first bounded-degree inequality of V on a resolution. The checked proof applies an earlier inequality **inside the verified proof of V**. It works on the rational tuple itself. This removes the need to present the resolution, its canonical divisor, or its charts to the final V interface. It also makes the reason for using all pairwise ratios explicit.
+Version 1 applies the first bounded-degree inequality of V on a resolution. The proof in Version 2 uses an earlier inequality **inside the verified proof of V**. It works on the rational tuple itself. This removes the need to present the resolution, its canonical divisor, or its charts to the final V interface. It also makes the reason for using all pairwise ratios explicit.
 
 [Inputs/Surface](Inputs/Surface.lean) separately checks the original implication from a geometric `Presentation`. It includes the exceptional-set and modulus calculations. There is no constructed value of that structure. The [dependency trace](evidence/routes.txt) checks that neither the structure nor this conditional argument is used by Theorem 1.
 
@@ -38,7 +38,7 @@ All seven coordinates are nonzero. The ratio relations of Lemma 4 have nonzero l
 
 $$
 \det\bigl(v_b(f_j)/f_j\bigr)=
-\det(\text{rows }i,j,k)\,\frac{x(y/2)/2}{(t_i t_j t_k)^2},
+\det(\text{rows }i,j,k)\cdot\frac{x(y/2)/2}{(t_i t_j t_k)^2},
 \qquad (f_1,f_2)=(t_i/t_k,t_j/t_k).
 $$
 

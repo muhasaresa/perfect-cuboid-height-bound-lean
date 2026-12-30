@@ -4,7 +4,7 @@
 
 The section, proposition and equation numbers on this page follow the [original conditional paper](https://hexagonmath.org/2612.01758v1). For the revised numbering use the [Version 2 index](CORRESPONDENCE.md). Theorem 1 depends on the Jacobian and affine arguments in the table and on Sato's classification. The separate resolved-surface presentation is used only in a conditional alternative. Lean names below are in `CuboidHeight` unless qualified.
 
-| Manuscript | Lean | Status |
+| Version 1 | Lean | Status |
 |---|---|---|
 | (1), §1 | IsCuboid, Primitive, IsCuboid.belowBody | Checked, including IsCuboid.normalize, scale and divide. |
 | (2), (3), (14), (15) | T, L, planeBound, D, R, L₁, W, heightBudget, J, U, TheoremOne | Proved T_strictMono, le_T, J_le, tower_lt and theoremOne_of_log. |

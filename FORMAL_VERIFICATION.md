@@ -36,7 +36,7 @@ L&=T_5(10^{21}),\qquad U=T_6(10^{21}+1),\\
 D&=16L,\quad R=\binom{L+10}6,\quad
 L_1=R(R+2L+D^2+20),\\
 W&=L_1+(L_1+3)R(R+2)+4,\\
-J&=\max\lbrace 32L^2,\,6W,\,6\mathcal{B}_R(W),\,12R(W+6R+10)\rbrace.
+J&=\max\lbrace 32L^2, 6W, 6\mathcal{B}_R(W), 12R(W+6R+10)\rbrace.
 \end{aligned}
 $$
 
@@ -53,7 +53,7 @@ The logarithm is real and natural. Every power in the second chain is a natural 
 $$
 \mathrm{decideAt}(u)=\mathrm{true}
 \quad\Longleftrightarrow\quad
-\exists\,a,b,d,p,q,r,c\in\mathbb{N},\quad P(a,b,d,p,q,r,c).
+\exists a,b,d,p,q,r,c\in\mathbb{N},\quad P(a,b,d,p,q,r,c).
 $$
 
 There is **no** gcd or ordering test on the right. Every positive integral solution is a positive integral multiple of a primitive one. Its class under permutation and positive real scaling has just one representative on the list at $U$. The three loops use an inclusive cutoff, hence the proof uses only $c\le U$ here. A second algorithm loops over triples of edges. Its Boolean agrees at every cutoff.

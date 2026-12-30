@@ -1,6 +1,6 @@
 # From a generic cuboid to Sato's classification
 
-Numbering in this note follows the [original conditional paper](https://hexagonmath.org/2612.01758v1) for Sarsam’s results. See the [revised index](CORRESPONDENCE.md) for Version 2.
+References to Sarsam's results use the numbering of [Version 1, the conditional paper](https://hexagonmath.org/2612.01758v1). See the [Version 2 index](CORRESPONDENCE.md) for the revised argument.
 
 [Inputs/Genus.lean](Inputs/Genus.lean) uses the algebraic closure of ℚ. Its function fields have the abc-lean genus, the dimension of regular differentials. The relevant object in [Sato's project](https://github.com/aomussi/perfect-cuboid-lean/tree/v1.0.0) is a function field over ℂ. The bundled Riemann–Roch formalisation uses the supremum of deg D + 1 − ℓ(D) for divisors D.
 

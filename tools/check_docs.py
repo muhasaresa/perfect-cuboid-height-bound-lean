@@ -39,7 +39,8 @@ def links(files):
 
 def math_displays(files):
     # Markdown and the browser can treat a less-than sign before a
-    # letter as HTML, even inside a mathematical expression.
+    # letter as HTML, even inside a mathematical expression. Backslashes
+    # before punctuation can also disappear and turn spacing into commas.
     top = files["README.md"].decode()
     report = files["FORMAL_VERIFICATION.md"].decode()
     require(r"\boxed{c\lt T_6(10^{21}+1)}" in top, "boxed bound")
@@ -52,7 +53,7 @@ def math_displays(files):
         prose = strip_code(data.decode())
         for item in re.finditer(r"^\$\$\n(.*?)\n^\$\$$|\$([^$\n]+)\$", prose, re.M | re.S):
             expr = item[1] or item[2]
-            require(not re.search(r"<[A-Za-z]|\\[{}]", expr), (n, expr))
+            require(not re.search(r"<[A-Za-z]|\\[{},!;:]|\\(?:lbrace|rbrace|gt|lt)[a-zA-Z]", expr), (n, expr))
         require(not re.search(r"\[[^\]\n]*\$[^\]\n]*\]\(", prose), (n, "math inside a link"))
     print("Checked the displayed strict bound and Markdown delimiters")
 

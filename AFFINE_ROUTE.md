@@ -1,8 +1,8 @@
 # From a proper cut to the six bounds in Proposition 9
 
-Numbering in this note follows the [original conditional paper](https://hexagonmath.org/2612.01758v1) for Sarsam’s results. See the [revised index](CORRESPONDENCE.md) for Version 2.
+References to Sarsam's results use the numbering of [Version 1, the conditional paper](https://hexagonmath.org/2612.01758v1). See the [Version 2 index](CORRESPONDENCE.md) for the revised argument.
 
-The manuscript projects each non-body coordinate separately. The formal proof bounds the two chart parameters instead. A smaller elimination degree pays for transferring these two estimates to all six body ratios. The final constants $R,L_1,W,J$ and the conclusion are unchanged.
+Version 1 projects each non-body coordinate separately. Version 2 first bounds the two chart parameters. The smaller elimination degree allows the proof to transfer these two estimates to all six ratios without increasing the bound. The final constants $R,L_1,W,J$ and the conclusion are unchanged.
 
 ## Two coordinates suffice
 

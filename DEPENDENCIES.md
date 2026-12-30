@@ -1,6 +1,6 @@
 # External proof ledger
 
-Numbering in this note follows the [original conditional paper](https://hexagonmath.org/2612.01758v1) for Sarsam’s results. See the [revised index](CORRESPONDENCE.md) for Version 2.
+References to Sarsam's results use the numbering of [Version 1, the conditional paper](https://hexagonmath.org/2612.01758v1). See the [Version 2 index](CORRESPONDENCE.md) for the revised argument.
 
 [Theorem types](Tests/Interfaces.lean) · [Source hashes](SOURCES.md) · [Checked dependency paths](evidence/routes.txt) · [Individual proof dependencies](evidence/dependencies.tsv) · [Verification commands](scripts/replay.sh)
 
